@@ -37,15 +37,13 @@ const STORAGE_QUOTA_BYTES = 10 * 1024 * 1024 * 1024;   // 10 GB
  * The code becomes part of the Barangay ID No., e.g. HUM-2026-BHW-014.
  */
 const STAFF_POSITIONS = [
-    'PB'  => 'Punong Barangay',
+    // Not in the system's scope yet (no work handled here): PB Punong Barangay,
+    // KGD Barangay Kagawad, SKK SK Kagawad, DCW Day Care Worker.
     'SEC' => 'Barangay Secretary',
     'TRS' => 'Barangay Treasurer',
-    'KGD' => 'Barangay Kagawad',
     'SKC' => 'SK Chairperson',
-    'SKK' => 'SK Kagawad',
     'BHW' => 'Barangay Health Worker (BHW)',
     'BNS' => 'Barangay Nutrition Scholar (BNS)',
-    'DCW' => 'Day Care Worker',
     'ENC' => 'Records / Encoder Staff',
 ];
 
@@ -64,12 +62,11 @@ const PUROKS = [
 /**
  * Access level the applicant asks for: ROLE => label.
  * Keys must match users.role. The admin decides the final role on approval.
+ * Admin and Super Admin are NOT here: only the Super Admin creates those accounts.
  */
 const ACCESS_LEVELS = [
     'staff'     => 'Staff / Encoder',
     'secretary' => 'Records Officer / Secretary',
-    'captain'   => 'Barangay Captain',
-    'admin'     => 'System Administrator',
 ];
 
 const NAME_SUFFIXES = ['Jr.', 'Sr.', 'II', 'III', 'IV', 'V'];

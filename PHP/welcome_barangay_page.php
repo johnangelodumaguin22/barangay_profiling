@@ -49,10 +49,10 @@ $features = [
 ];
 
 $users = [
-    'Punong Barangay & Sangguniang Barangay members',
-    'Barangay Secretary, Treasurer and records staff',
-    'Barangay Health Workers, Nutrition Scholars and Day Care Workers',
-    'SK Chairperson and SK Kagawads (KK profiling)',
+    'Barangay Secretary and Treasurer',
+    'Records / encoder staff',
+    'Barangay Health Workers and Nutrition Scholars',
+    'SK Chairperson (KK profiling)',
 ];
 ?>
 <!DOCTYPE html>

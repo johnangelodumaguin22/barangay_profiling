@@ -40,20 +40,15 @@ const PDF_FORBIDDEN_MARKERS = ['/JavaScript', '/JS', '/Launch', '/EmbeddedFile',
 /* ---------------- Position rules ---------------- */
 /** Max accounts (pending + active) per designation. Missing = no limit. */
 const POSITION_LIMITS = [
-    'PB'  => 1,
     'SEC' => 1,
     'TRS' => 1,
     'SKC' => 1,
-    'KGD' => 7,
-    'SKK' => 7,
 ];
 
 /** Which designations may REQUEST each access level. */
 const ACCESS_ALLOWED_POSITIONS = [
-    'staff'     => ['PB', 'SEC', 'TRS', 'KGD', 'SKC', 'SKK', 'BHW', 'BNS', 'DCW', 'ENC'],
+    'staff'     => ['SEC', 'TRS', 'SKC', 'BHW', 'BNS', 'ENC'],
     'secretary' => ['SEC', 'ENC'],
-    'captain'   => ['PB'],
-    'admin'     => ['PB', 'SEC'],
 ];
 
 /* ---------------- Word lists ---------------- */

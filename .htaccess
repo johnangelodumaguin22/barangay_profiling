@@ -7,7 +7,7 @@ Options -Indexes
 
 # Opening the project address goes to the welcome page
 RewriteEngine On
-RewriteRule ^$ %{REQUEST_URI}PHP/welcome_barangay_page.php [R=302,L]
+RewriteRule ^$ PHP/go_welcome.php [L]
 
 # Hide hidden/system files such as this .htaccess
 <FilesMatch "^\.">
