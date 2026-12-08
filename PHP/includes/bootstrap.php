@@ -8,7 +8,13 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/options.php';
 require_once __DIR__ . '/../config/security.php';
 
-date_default_timezone_set(APP_TIMEZONE);            // Philippine time for every date shown/saved by PHP
+date_default_timezone_set(APP_TIMEZONE);
+
+/* On the live site never show PHP errors to visitors (they reveal file paths and SQL); log them instead */
+if (!in_array($_SERVER['SERVER_NAME'] ?? 'localhost', ['localhost', '127.0.0.1', '::1'], true)) {
+    ini_set('display_errors', '0');
+    ini_set('log_errors', '1');
+}            // Philippine time for every date shown/saved by PHP
 
 /* ---------------- Security headers (every response) ---------------- */
 header('X-Frame-Options: DENY');                     // no embedding in other sites (clickjacking)

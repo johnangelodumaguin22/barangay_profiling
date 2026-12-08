@@ -2,6 +2,9 @@
 UPLOADS/staff_documents/*
 !UPLOADS/staff_documents/.gitkeep
 
+# Database login for the web host — never commit
+PHP/config/database.local.php
+
 # Database backups
 BACKUPS/*
 !BACKUPS/.htaccess

@@ -178,3 +178,17 @@ VALUES ('Maria.Santos1', 'HUM-2026-SEC-001',
 -- keep the ID counter in step so the next Secretary gets HUM-2026-SEC-002
 INSERT INTO staff_id_sequences (position_code, year, last_no) VALUES ('SEC', 2026, 1)
   ON DUPLICATE KEY UPDATE last_no = GREATEST(last_no, 1);
+
+-- ------------------------------------------------------------
+-- v8: Demo account for visitors (Staff / Encoder — sees the staff dashboard only)
+--   username: Demo.Viewer1
+--   password: (not stored here — ask the project owner)
+-- ------------------------------------------------------------
+INSERT IGNORE INTO users (username, staff_id, password_hash, full_name, first_name, last_name,
+                          position, position_code, purok, email, mobile, role, status, approved_at)
+VALUES ('Demo.Viewer1', 'HUM-2026-ENC-001',
+        '$2y$10$CZmlTwwsj7AnAj0e2/PxWOhobz1u6IlXqWjFGuzsQKNIYQwNS1rLi',
+        'Demo Viewer', 'Demo', 'Viewer', 'Records / Encoder Staff', 'ENC', 'All Puroks (Barangay-wide)',
+        'demo.viewer@example.com', '09170000002', 'staff', 'active', NOW());
+INSERT INTO staff_id_sequences (position_code, year, last_no) VALUES ('ENC', 2026, 1)
+  ON DUPLICATE KEY UPDATE last_no = GREATEST(last_no, 1);
