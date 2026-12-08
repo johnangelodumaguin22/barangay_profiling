@@ -1,0 +1,15 @@
+# ============================================================
+#  Barangay Profiling & Records System — site-wide Apache rules
+# ============================================================
+
+# Never show folder contents (no "Index of /..." lists)
+Options -Indexes
+
+# Opening the project address goes to the welcome page
+RewriteEngine On
+RewriteRule ^$ %{REQUEST_URI}PHP/welcome_barangay_page.php [R=302,L]
+
+# Hide hidden/system files such as this .htaccess
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

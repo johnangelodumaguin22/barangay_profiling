@@ -1,0 +1,106 @@
+/* ==========================================================
+   Staff dashboard — additions on top of app_shell.css
+   ========================================================== */
+
+/* Staff theme: navy-blue sidebar (Super Admin keeps the darker one) */
+.sa--staff {
+  --side-bg:     #10295a;
+  --side-hover:  #173670;
+  --side-active: #1f4486;
+  --side-text:   #d3dcf0;
+  --side-muted:  #8ea2cc;
+}
+
+.avatar--blue { background: #2563eb; color: #fff; }
+.avatar--c0 { background: #dcfce7; color: #15803d; }
+.avatar--c1 { background: #e0f2fe; color: #0369a1; }
+.avatar--c2 { background: #ede9fe; color: #6d28d9; }
+.avatar--c3 { background: #fce7f3; color: #be185d; }
+.avatar--c4 { background: #fef3c7; color: #b45309; }
+
+.muted { color: var(--subtle); }
+.text-red { color: var(--red-700) !important; font-weight: 500; }
+.badge--blue { background: var(--blue-100); color: var(--blue-700); }
+
+/* ===================== WELCOME / CENSUS BANNER ===================== */
+.welcome-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  margin-bottom: 18px; padding: 22px 26px;
+  border-radius: var(--radius);
+  color: #fff;
+  background:
+    radial-gradient(500px 200px at 90% 0%, rgba(59, 130, 246, 0.35), transparent 70%),
+    linear-gradient(120deg, #0f2c5c 0%, #163b7a 60%, #1d4ed8 130%);
+  box-shadow: 0 8px 24px rgba(15, 44, 92, 0.18);
+}
+.welcome-banner h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.01em; }
+.welcome-banner p  { margin-top: 4px; color: #c9d6f2; font-size: 13px; }
+.welcome-banner__text { flex: 1; min-width: 0; }
+.progress { max-width: 420px; height: 6px; margin-top: 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+.progress span { display: block; height: 100%; border-radius: inherit; background: #fbbf24; }
+
+.btn--gold { background: #fbbf24; color: #0f2c5c; }
+.btn--gold:hover { background: #fcd34d; }
+
+/* ===================== STAT CARDS (2 rows of 4) ===================== */
+.stats--staff .stat__value { font-size: 24px; }
+.stat__icon--pink { background: #fce7f3; color: #be185d; }
+.stat__icon--sky  { background: #e0f2fe; color: #0369a1; }
+.stat__icon--teal { background: #ccfbf1; color: #0f766e; }
+.stat__icon--red  { background: var(--red-100); color: var(--red-700); }
+
+/* ===================== POPULATION PER PUROK ===================== */
+.bars {
+  display: flex; align-items: stretch; gap: 14px;
+  height: 260px; padding-top: 6px;
+}
+.bars__col { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; }
+.bars__value { font-size: 12px; font-weight: 700; color: var(--text); }
+.bars__bar {
+  width: 100%; max-width: 56px;
+  border-radius: 6px 6px 2px 2px;
+  background: #0f2c5c;
+  transition: height 0.6s ease, background 0.15s;
+}
+.bars__col:hover .bars__bar { background: #1d4ed8; }
+.bars__col.is-max .bars__bar { background: #f5b800; }
+.bars__label { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+
+/* ===================== SECTOR DISTRIBUTION ===================== */
+.sectors { display: grid; gap: 14px; }
+.sector__row { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.sector__row strong { font-weight: 700; white-space: nowrap; }
+.sector__track { height: 6px; margin-top: 6px; border-radius: 999px; background: var(--gray-100); overflow: hidden; }
+.sector__track span { display: block; height: 100%; min-width: 4px; border-radius: inherit; }
+.sector--purple .sector__track span { background: #7c3aed; }
+.sector--amber  .sector__track span { background: #b45309; }
+.sector--pink   .sector__track span { background: #be185d; }
+.sector--blue   .sector__track span { background: #0369a1; }
+.sector--teal   .sector__track span { background: #0f766e; }
+.sector--gray   .sector__track span { background: #64748b; }
+
+/* ===================== RECENT RESIDENTS ===================== */
+.panel--recent { margin-top: 18px; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag { padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.tag--purple { background: #ede9fe; color: #6d28d9; }
+.tag--green  { background: #dcfce7; color: #15803d; }
+.tag--amber  { background: #fef3c7; color: #b45309; }
+.tag--blue   { background: #dbeafe; color: #1d4ed8; }
+.tag--pink   { background: #fce7f3; color: #be185d; }
+.tag--teal   { background: #ccfbf1; color: #0f766e; }
+.tag--gray   { background: var(--gray-100); color: var(--gray-600); }
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 720px) {
+  .welcome-banner { flex-direction: column; align-items: stretch; padding: 18px; }
+  .welcome-banner .btn { width: 100%; }
+  .stats--staff { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats--staff .stat { padding: 14px; }
+  .stats--staff .stat__value { font-size: 20px; }
+  .bars { gap: 6px; height: 220px; }
+  .bars__label { font-size: 10px; }
+}
+@media (max-width: 380px) {
+  .stats--staff { grid-template-columns: minmax(0, 1fr); }
+}

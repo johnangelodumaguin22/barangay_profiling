@@ -1,0 +1,15 @@
+# Uploaded staff ID documents — personal data, never commit
+UPLOADS/staff_documents/*
+!UPLOADS/staff_documents/.gitkeep
+
+# Database backups
+BACKUPS/*
+!BACKUPS/.htaccess
+
+# Editor / OS files
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log

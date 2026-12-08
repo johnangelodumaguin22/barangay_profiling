@@ -1,0 +1,2 @@
+# Database backups must never be downloadable directly
+Require all denied

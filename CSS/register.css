@@ -1,0 +1,270 @@
+/* ==========================================================
+   Staff Registration page — loaded AFTER login.css
+   (reuses its colors, hero, card, field, checkbox and button styles)
+   ========================================================== */
+
+/* Give the form more room than the login card */
+.login-layout--register { grid-template-columns: 44fr 56fr; }
+
+/* Long page: keep the left panel's content in view while scrolling */
+.login-layout--register .hero { align-items: flex-start; }
+.login-layout--register .hero__inner { position: sticky; top: 96px; }
+
+/* The panel is as tall as the long form: pin the photo to the screen (clip-path keeps it
+   inside the left panel) so it isn't stretched and stays still while the form scrolls */
+.login-layout--register .hero { clip-path: inset(0); }
+.login-layout--register .hero::before { position: fixed; }
+
+.card--wide { max-width: 620px; }
+
+/* ---------- "How it works" steps on the left ---------- */
+.steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 16px; }
+.step  { display: flex; gap: 14px; align-items: flex-start; }
+.step__num {
+  flex: none;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 13px; font-weight: 700;
+  color: var(--navy-900);
+  background: var(--gold-400);
+}
+.step__title { margin: 3px 0 2px; font-size: 14.5px; font-weight: 600; }
+.step__text  { margin: 0; font-size: 13px; color: rgba(255,255,255,0.72); line-height: 1.45; }
+
+/* ---------- Form layout ---------- */
+.form__note { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+.req { color: var(--danger); font-weight: 600; }
+
+.form__section { margin: 0; padding: 0; border: 0; min-width: 0; }
+.form__section + .form__section { padding-top: 6px; }
+
+.form__legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy-700);
+}
+.form__legend::after { content: ""; flex: 1; height: 1px; background: #e6eaf1; }
+
+.form__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+}
+.field--full { grid-column: 1 / -1; }
+
+/* Selects look like the text inputs */
+.field select {
+  width: 100%;
+  height: 44px;
+  padding: 0 40px 0 14px;
+  font: inherit;
+  font-size: 14.5px;
+  color: var(--text);
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  appearance: none;
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s;
+}
+.field select:invalid,
+.field select:has(option[value=""]:checked) { color: var(--subtle); }
+.field select option { color: var(--text); }
+.field select:focus { outline: none; border-color: var(--blue-600); box-shadow: var(--focus-ring); }
+.field select[aria-invalid="true"] { border-color: var(--danger); }
+
+/* Password with show/hide button */
+.input-group { position: relative; }
+.input-group input { padding-right: 44px; }
+.input-group__btn {
+  position: absolute;
+  top: 0; right: 0;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  background: none; border: 0;
+  color: var(--subtle);
+  cursor: pointer;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.input-group__btn:hover { color: var(--text); }
+.input-group__btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.input-group__btn svg {
+  width: 18px; height: 18px;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.input-group__btn.is-visible { color: var(--blue-600); }
+
+/* Consent box */
+.consent {
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1px solid #e6eaf1;
+  border-radius: var(--radius-sm);
+}
+.checkbox--top { align-items: flex-start; font-size: 13px; line-height: 1.5; color: #334155; }
+.checkbox--top .checkbox__box { flex: none; margin-top: 1px; }
+.consent:has(input[aria-invalid="true"]) { border-color: #fecaca; background: #fef2f2; }
+
+/* ---------- Auto-generated Barangay ID ---------- */
+.badge-auto {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--navy-700);
+  background: #e0e9ff;
+  border-radius: 999px;
+  vertical-align: 1px;
+}
+.field input.input--readonly {
+  background: var(--bg);
+  color: var(--navy-800);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: default;
+}
+.field input.input--readonly:focus { border-color: var(--border); box-shadow: none; }
+.field input.input--readonly::placeholder { font-weight: 400; letter-spacing: 0; }
+.field input.input--readonly.is-loading { color: var(--subtle); font-weight: 400; }
+.field__help { margin: 6px 0 0; color: var(--subtle); font-size: 11.5px; line-height: 1.4; }
+
+/* ---------- Password requirement chips ---------- */
+.pw-rules { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; }
+.pw-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  color: var(--muted);
+  background: #eef1f6;
+  transition: background .15s, color .15s;
+}
+.pw-rule::before { content: "•"; }
+.pw-rule.is-met     { color: #15803d; background: #dcfce7; }
+.pw-rule.is-met::before { content: "✓"; }
+.pw-rule.is-missing { color: #b45309; background: #fef3c7; }
+
+/* ---------- Upload dropzone ---------- */
+.dropzone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  background: #f8fafc;
+  border: 1.5px dashed var(--border);
+  border-radius: 10px;
+  transition: border-color .15s, background .15s;
+}
+.dropzone.is-dragover { border-color: var(--blue-600); background: #eff6ff; }
+.dropzone.has-file    { border-style: solid; border-color: #86efac; background: #f0fdf4; }
+.dropzone[data-invalid="true"] { border-color: var(--danger); background: #fef2f2; }
+.dropzone:focus-within { box-shadow: var(--focus-ring); }
+
+.dropzone__icon {
+  flex: none;
+  width: 40px; height: 40px;
+  border-radius: 8px;
+  display: grid; place-items: center;
+  background: #dbeafe;
+  color: var(--blue-600);
+}
+.dropzone.has-file .dropzone__icon { background: #dcfce7; color: #15803d; }
+.dropzone__icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.dropzone__text { flex: 1; min-width: 0; }
+.dropzone__title { margin: 0 0 2px; font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; }
+.dropzone__meta  { margin: 0; font-size: 12px; color: var(--subtle); }
+
+.dropzone__remove {
+  flex: none;
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.dropzone__remove[hidden] { display: none; }
+.dropzone__remove:hover { background: #fee2e2; color: var(--danger); }
+.dropzone__remove svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+.btn-outline {
+  flex: none;
+  height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-outline:hover { background: #f1f5f9; }
+.btn-outline:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important; height: 1px !important;
+  margin: -1px !important; padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Honeypot: off-screen, not display:none (some bots skip hidden fields) */
+.hp-field { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- Pending notice ---------- */
+.info-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 20px 0 18px;
+  padding: 12px 14px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: var(--radius-sm);
+  color: #1e40af;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.info-note p { margin: 0; }
+.info-note svg {
+  flex: none;
+  width: 16px; height: 16px; margin-top: 1px;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .login-layout--register { grid-template-columns: 1fr; }
+  .login-layout--register .hero__inner { position: static; }
+  .login-layout--register .hero { clip-path: none; }
+  .login-layout--register .hero::before { position: absolute; }   /* short header on phones */
+  .steps { display: none; }
+}
+
+@media (max-width: 560px) {
+  .form__grid { grid-template-columns: 1fr; }
+  .dropzone { flex-wrap: wrap; }
+  .dropzone .btn-outline { width: 100%; }
+}
+
+/* Confirm Password: "Passwords match." */
+.field__error.is-success { color: var(--success); font-weight: 600; }
+.field input.is-matched { border-color: var(--success); }
+.field input.is-matched:focus { box-shadow: 0 0 0 3px rgba(22,163,74,0.15); }
